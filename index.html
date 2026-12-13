@@ -2,47 +2,30 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NOON ZOE — إدارة المتجر</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة متجر NOON ZOE — لوحة الأدمن</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #d4af37;
-      --gold-light: #f3d576;
-      --gold-dark: #9c7a1c;
-      --bg: #090909;
-      --surface: #141414;
-      --surface-2: #1e1e1e;
-      --text: #ffffff;
-      --muted: #c2bdb2;
-      --border: rgba(212, 175, 55, 0.28);
+      --gold: #d4a338;
+      --gold-light: #f0c96b;
+      --gold-dark: #9e7319;
+      --bg: #0f0d0a;
+      --surface: #191510;
+      --surface-2: #241e16;
+      --text: #fbf6ec;
+      --muted: #b8ad99;
+      --border: rgba(212, 163, 56, 0.24);
       --danger: #e05252;
-      --success: #2ecc71;
-      --shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-    }
-
-    [data-theme="light"] {
-      --gold: #c59b27;
-      --gold-light: #e5be52;
-      --gold-dark: #967212;
-      --bg: #ffffff;
-      --surface: #f7f7f7;
-      --surface-2: #efefef;
-      --text: #0b0b0b;
-      --muted: #55524b;
-      --border: rgba(184, 144, 24, 0.32);
-      --danger: #d64545;
-      --success: #229954;
-      --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      --shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -50,639 +33,356 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      transition: background 0.25s ease, color 0.25s ease;
-      overflow-x: hidden;
+      padding: 20px 14px 60px;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-
-    .nav-container {
-      max-width: 1100px;
+    .admin-shell {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 10px 14px;
+    }
+
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
 
-    .brand {
+    .brand-row {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .admin-logo-wrap {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: none;
-      box-shadow: none;
+    .brand-row img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
     }
 
-    .admin-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border: none;
-      box-shadow: none;
-      transform: scale(1.24);
-      transform-origin: center center;
-    }
-
-    .brand-name {
-      font-size: 1.12rem;
-      font-weight: 800;
+    .brand-row h1 {
+      font-size: 1.15rem;
       color: var(--gold);
-      line-height: 1.1;
-    }
-
-    .brand-tag {
-      font-size: 0.74rem;
-      color: var(--muted);
-      display: block;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      font-family: 'Cairo', sans-serif;
-      border: none;
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
       font-weight: 800;
-    }
-
-    .btn-outline {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: rgba(224, 82, 82, 0.16);
-      color: var(--danger);
-      border: 1px solid rgba(224, 82, 82, 0.38);
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 16px 14px 60px;
-    }
-
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      font-family: 'Cairo', sans-serif;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
-      border-color: transparent;
-    }
-
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 20px;
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .card h2 {
-      font-size: 1.08rem;
-      color: var(--gold);
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 11px;
+      margin-bottom: 18px;
     }
 
     .form-group {
-      margin-bottom: 11px;
+      margin-bottom: 13px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .form-control {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
-    .price-row {
-      display: grid;
-      grid-template-columns: 1fr 125px;
-      gap: 8px;
-    }
-
-    .upload-box {
-      border: 1px dashed var(--gold);
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .upload-header {
+    .secret-wrap {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
     }
 
-    .upload-hint {
-      font-size: 0.78rem;
+    .secret-wrap .form-control {
+      padding-inline-end: 42px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      inset-inline-end: 8px;
+      background: transparent;
+      border: none;
       color: var(--muted);
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 4px;
     }
 
-    .selected-imgs-grid {
+    /* 3 مربعات للصور */
+    .three-img-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin-top: 10px;
     }
 
-    .selected-img-card {
-      position: relative;
+    @media (max-width: 560px) {
+      .three-img-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .img-slot-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .img-slot-preview {
+      width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
       background: var(--surface-2);
-    }
-
-    .selected-img-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .remove-img-btn {
-      position: absolute;
-      top: 5px;
-      inset-inline-end: 5px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(224, 82, 82, 0.92);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.78rem;
-      cursor: pointer;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .products-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .prod-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .prod-thumb-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: var(--surface-2);
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-
-    .prod-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .prod-info {
-      padding: 10px 12px;
-    }
-
-    .prod-title {
-      font-size: 0.94rem;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
-
-    .prod-meta {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .prod-price {
-      font-size: 0.95rem;
+    .img-slot-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-slot-label {
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--gold);
-      margin-top: 4px;
     }
 
-    .prod-actions {
-      padding: 0 12px 12px;
-      display: flex;
-      gap: 7px;
+    .slot-file-input {
+      width: 100%;
+      font-size: 0.74rem;
+      font-family: 'Cairo', sans-serif;
+      color: var(--muted);
     }
 
-    .prod-actions .btn {
-      flex: 1;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 500;
-      display: none;
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      overflow-y: auto;
+      gap: 6px;
+      text-decoration: none;
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #161108;
     }
 
-    .modal-card {
-      width: 100%;
-      max-width: 520px;
-      background: var(--surface);
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      max-height: 90vh;
-      overflow-y: auto;
     }
 
-    .modal-top {
-      display: flex;
+    .btn-danger {
+      background: rgba(224, 82, 82, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(224, 82, 82, 0.35);
+    }
+
+    .edit-banner {
+      background: rgba(212, 163, 56, 0.14);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: none;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 9px;
+      gap: 8px;
+      font-size: 0.85rem;
     }
 
-    .modal-top h3 {
-      font-size: 1.08rem;
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .close-btn {
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 1.25rem;
-      cursor: pointer;
-      padding: 3px 7px;
-    }
-
-    .settings-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .settings-row {
+    .admin-list-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 11px;
+      border-radius: 12px;
+      margin-bottom: 9px;
+      font-size: 0.86rem;
     }
 
-    .settings-row:last-child {
-      border-bottom: none;
+    .admin-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .lang-switch-group {
+    .admin-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .admin-item-actions {
       display: flex;
       gap: 6px;
-    }
-
-    .status-msg {
-      font-size: 0.84rem;
-      margin-top: 8px;
-      font-weight: 700;
-    }
-
-    .lightbox-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.94);
-      z-index: 1200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .lightbox-backdrop.open {
-      display: flex;
-    }
-
-    .lightbox-backdrop img {
-      max-width: 92vw;
-      max-height: 85vh;
-      border-radius: 12px;
-      object-fit: contain;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <div class="admin-logo-wrap">
-          <img src="noon.jpg?v=20261213_9" alt="NOON ZOE" class="admin-logo-img" onerror="this.parentElement.style.display='none'">
-        </div>
+  <div class="admin-shell">
+    <div class="top-bar">
+      <div class="brand-row">
+        <img src="noon.jpg" alt="NOON ZOE" onerror="this.style.display='none'">
         <div>
-          <span class="brand-name">NOON ZOE ADMIN</span>
-          <span class="brand-tag" id="adminHeaderTag">لوحة إدارة الألبسة</span>
+          <h1>لوحة تحكم الأدمن — NOON ZOE</h1>
+          <span style="font-size:0.78rem; color:var(--muted);">صفحة إدارة مستقلة للمنتجات والصور</span>
         </div>
       </div>
-
-      <div class="nav-actions">
-        <a href="index.html" class="btn btn-outline" id="viewStoreBtn">🛍️ <span id="viewStoreText">عرض المتجر</span></a>
-        <button type="button" class="btn btn-outline" id="openSettingsBtn">⚙️ <span id="settingsBtnText">الإعدادات</span></button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="tabs-bar">
-      <button type="button" class="tab-btn active" data-panel="addPanel" id="tabAddBtn">➕ <span id="tabAddText">إضافة قطعة</span></button>
-      <button type="button" class="tab-btn" data-panel="listPanel" id="tabListBtn">📦 <span id="tabListText">القطع المضافة</span></button>
+      <a href="index.html" class="btn btn-outline">🛍️ الانتقال إلى المتجر</a>
     </div>
 
-    <!-- Add Product Panel -->
-    <section id="addPanel" class="panel active">
-      <div class="card">
-        <h2 id="addCardTitle">إضافة قطعة ملابس جديدة</h2>
-        <form id="addProductForm">
-          <div class="form-grid">
-            <div class="form-group">
-              <label id="lblName">اسم القطعة *</label>
-              <input type="text" id="prodName" class="form-control" required />
-            </div>
-
-            <div class="form-group">
-              <label id="lblCategory">القسم *</label>
-              <select id="prodCategory" class="form-control">
-                <option value="قسم رجالي" id="optMen">قسم رجالي</option>
-                <option value="قسم نسواني" id="optWomen">قسم نسواني</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label id="lblPrice">السعر والعملة *</label>
-              <div class="price-row">
-                <input type="number" step="any" min="0" id="prodPrice" class="form-control" required />
-                <select id="prodCurrency" class="form-control">
-                  <option value="USD">دولار ($)</option>
-                  <option value="SYP">ليرة سورية (ل.س)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label id="lblColors">الألوان (مفصولة بفاصلة)</label>
-              <input type="text" id="prodColors" class="form-control" placeholder="أسود، أبيض، كحلي" />
-            </div>
-
-            <div class="form-group">
-              <label id="lblSizes">المقاسات (مفصولة بفاصلة)</label>
-              <input type="text" id="prodSizes" class="form-control" placeholder="S, M, L, XL" />
-            </div>
-          </div>
-
-          <!-- Upload up to 3 images from device -->
-          <div class="form-group">
-            <label id="lblImagesUpload">صور المنتج (من الجهاز — 3 صور كحد أقصى)</label>
-            <div class="upload-box">
-              <div class="upload-header">
-                <button type="button" class="btn btn-outline" id="pickAddImgsBtn">🖼️ <span id="pickAddImgsText">اختيار صور (حتى 3)</span></button>
-                <span class="upload-hint" id="addImgCountHint">0 / 3 صور مختارة</span>
-              </div>
-              <input type="file" id="addImgsInput" accept="image/*" multiple style="display:none;" />
-              <div class="selected-imgs-grid" id="addSelectedImgsGrid"></div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label id="lblDesc">التفاصيل والخامة</label>
-            <textarea id="prodDesc" rows="3" class="form-control"></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-gold" id="submitAddBtn">حفظ القطعة</button>
-          <div class="status-msg" id="addStatus"></div>
-        </form>
+    <!-- Login Card -->
+    <div class="card" id="adminLoginCard">
+      <h2 style="color:var(--gold); font-size:1.1rem; margin-bottom:14px;">تسجيل دخول الأدمن</h2>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="adminEmail" class="form-control" autocomplete="username" placeholder="noon@gmail.com" />
       </div>
-    </section>
-
-    <!-- Products List Panel -->
-    <section id="listPanel" class="panel">
-      <div class="card">
-        <h2 id="listCardTitle">القطع المتوفرة في المتجر</h2>
-        <div class="products-list" id="adminProductsList"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Edit Product Modal -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h3 id="editModalTitle">تعديل القطعة</h3>
-        <button type="button" class="close-btn" id="closeEditModal">✕</button>
-      </div>
-      <form id="editProductForm">
-        <input type="hidden" id="editProdId" />
-        <div class="form-group">
-          <label id="editLblName">اسم القطعة *</label>
-          <input type="text" id="editProdName" class="form-control" required />
+      <div class="form-group">
+        <label>كلمة السر</label>
+        <div class="secret-wrap">
+          <input type="password" id="adminPassword" class="form-control" autocomplete="current-password" placeholder="••••••••••" />
+          <button type="button" class="eye-btn" id="togglePassEye" title="إظهار/إخفاء">👁️</button>
         </div>
+      </div>
+      <p id="adminAuthError" style="color:var(--danger); font-size:0.84rem; margin-bottom:10px;"></p>
+      <button type="button" class="btn btn-gold" style="width:100%;" id="adminLoginBtn">تسجيل الدخول</button>
+    </div>
+
+    <!-- Dashboard Card -->
+    <div class="card" id="adminDashboardCard" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <span style="font-size:0.9rem; color:var(--gold); font-weight:800;">إدارة الألبسة (حتى 3 صور لكل منتج)</span>
+        <button type="button" class="btn btn-danger" id="adminLogoutBtn">تسجيل الخروج</button>
+      </div>
+
+      <div id="editModeBanner" class="edit-banner">
+        <div><strong>وضع تعديل منتج:</strong> <span id="editingProductName"></span></div>
+        <button type="button" class="btn btn-outline" id="cancelEditBtn" style="padding:4px 9px; font-size:0.76rem;">إلغاء التعديل</button>
+      </div>
+
+      <form id="addProductForm">
         <div class="form-group">
-          <label id="editLblCategory">القسم *</label>
-          <select id="editProdCategory" class="form-control">
+          <label>اسم القطعة *</label>
+          <input type="text" id="pName" class="form-control" required placeholder="مثال: معطف جوخ طويل" />
+        </div>
+
+        <div class="form-group">
+          <label>القسم *</label>
+          <select id="pCategory" class="form-control" required>
             <option value="قسم رجالي">قسم رجالي</option>
             <option value="قسم نسواني">قسم نسواني</option>
           </select>
         </div>
+
         <div class="form-group">
-          <label id="editLblPrice">السعر والعملة *</label>
-          <div class="price-row">
-            <input type="number" step="any" min="0" id="editProdPrice" class="form-control" required />
-            <select id="editProdCurrency" class="form-control">
-              <option value="USD">دولار ($)</option>
-              <option value="SYP">ليرة سورية (ل.س)</option>
-            </select>
-          </div>
+          <label>السعر بالدولار ($) *</label>
+          <input type="number" id="pPrice" class="form-control" required min="0.01" step="any" placeholder="مثال: 35" />
         </div>
+
         <div class="form-group">
-          <label id="editLblImagesUpload">صور المنتج (من الجهاز — 3 صور كحد أقصى)</label>
-          <div class="upload-box">
-            <div class="upload-header">
-              <button type="button" class="btn btn-outline" id="pickEditImgsBtn">🖼️ <span id="pickEditImgsText">اختيار صور (حتى 3)</span></button>
-              <span class="upload-hint" id="editImgCountHint">0 / 3 صور مختارة</span>
+          <label>صور المنتج (3 مربعات كحد أقصى — اختياري لكل مربع)</label>
+          <div class="three-img-grid">
+            <!-- مربع الصورة 1 -->
+            <div class="img-slot-box">
+              <span class="img-slot-label">الصورة 1</span>
+              <div class="img-slot-preview" id="previewBox0">لا توجد صورة</div>
+              <input type="file" class="slot-file-input" id="slotFile0" accept="image/*" />
+              <button type="button" class="btn btn-outline" id="clearSlot0" style="padding:3px 8px; font-size:0.72rem;">إزالة</button>
             </div>
-            <input type="file" id="editImgsInput" accept="image/*" multiple style="display:none;" />
-            <div class="selected-imgs-grid" id="editSelectedImgsGrid"></div>
+
+            <!-- مربع الصورة 2 -->
+            <div class="img-slot-box">
+              <span class="img-slot-label">الصورة 2</span>
+              <div class="img-slot-preview" id="previewBox1">لا توجد صورة</div>
+              <input type="file" class="slot-file-input" id="slotFile1" accept="image/*" />
+              <button type="button" class="btn btn-outline" id="clearSlot1" style="padding:3px 8px; font-size:0.72rem;">إزالة</button>
+            </div>
+
+            <!-- مربع الصورة 3 -->
+            <div class="img-slot-box">
+              <span class="img-slot-label">الصورة 3</span>
+              <div class="img-slot-preview" id="previewBox2">لا توجد صورة</div>
+              <input type="file" class="slot-file-input" id="slotFile2" accept="image/*" />
+              <button type="button" class="btn btn-outline" id="clearSlot2" style="padding:3px 8px; font-size:0.72rem;">إزالة</button>
+            </div>
           </div>
         </div>
+
         <div class="form-group">
-          <label id="editLblColors">الألوان</label>
-          <input type="text" id="editProdColors" class="form-control" />
+          <label>الألوان المتوفرة (افصل بينها بفاصلة) *</label>
+          <input type="text" id="pColors" class="form-control" required placeholder="أسود، بيج، كحلي" />
         </div>
+
         <div class="form-group">
-          <label id="editLblSizes">المقاسات</label>
-          <input type="text" id="editProdSizes" class="form-control" />
+          <label>المقاسات (افصل بينها بفاصلة)</label>
+          <input type="text" id="pSizes" class="form-control" placeholder="S, M, L, XL" />
         </div>
+
         <div class="form-group">
-          <label id="editLblDesc">التفاصيل والخامة</label>
-          <textarea id="editProdDesc" rows="3" class="form-control"></textarea>
+          <label>التفاصيل ونوع القماش *</label>
+          <textarea id="pDesc" class="form-control" rows="3" required placeholder="اكتب تفاصيل القماش والمقاس والمواصفات..."></textarea>
         </div>
-        <button type="submit" class="btn btn-gold" style="width:100%;" id="saveEditBtn">حفظ التعديلات</button>
+
+        <button type="submit" id="publishProductBtn" class="btn btn-gold" style="width:100%;">+ نشر المنتج في المتجر</button>
       </form>
     </div>
-  </div>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h3 id="settingsTitle">إعدادات الإدارة</h3>
-        <button type="button" class="close-btn" id="closeSettingsModal">✕</button>
-      </div>
-
-      <div style="display:flex; justify-content:center; margin-bottom:14px;">
-        <div class="admin-logo-wrap" style="width:68px; height:68px;">
-          <img src="noon.jpg?v=20261213_9" alt="NOON ZOE" class="admin-logo-img" onerror="this.parentElement.style.display='none'">
-        </div>
-      </div>
-
-      <div class="settings-box">
-        <div class="settings-row">
-          <div>
-            <strong id="langLabel">اللغة / Language</strong>
-            <div id="langDesc" style="font-size:0.8rem; color:var(--muted);">اختر لغة لوحة الإدارة: العربية أو الإنجليزية</div>
-          </div>
-          <div class="lang-switch-group">
-            <button type="button" class="btn btn-gold" id="langArBtn">العربية</button>
-            <button type="button" class="btn btn-outline" id="langEnBtn">English</button>
-          </div>
-        </div>
-
-        <div class="settings-row">
-          <div>
-            <strong id="themeLabel">المظهر الليلي / النهاري</strong>
-            <div id="themeDesc" style="font-size:0.8rem; color:var(--muted);">تبديل بين الوضع الداكن والفاتح</div>
-          </div>
-          <button type="button" class="btn btn-outline" id="toggleThemeBtn">🌓</button>
-        </div>
-      </div>
+    <div class="card" id="adminListCard" style="display:none;">
+      <h2 style="color:var(--gold); font-size:1.05rem; margin-bottom:12px;">المنتجات الحالية في المتجر</h2>
+      <div id="adminProductsList"></div>
     </div>
-  </div>
-
-  <!-- Lightbox -->
-  <div class="lightbox-backdrop" id="adminLightbox">
-    <img id="adminLightboxImg" src="" alt="معاينة الصورة" />
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
     import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -696,564 +396,328 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const LANG_KEY = "noon_zoe_admin_lang";
-    const THEME_KEY = "noon_zoe_admin_theme";
-    const LOGO_SRC = "noon.jpg?v=20261213_9";
-    const MAX_IMAGES = 3;
+    const IMGBB_API_KEY = "cb296166f9fcb1013514d47a9ed39071";
 
-    const I18N = {
-      ar: {
-        pageTitle: "NOON ZOE — إدارة المتجر",
-        headerTag: "لوحة إدارة الألبسة",
-        viewStore: "عرض المتجر",
-        settings: "الإعدادات",
-        tabAdd: "إضافة قطعة",
-        tabList: "القطع المضافة",
-        addTitle: "إضافة قطعة ملابس جديدة",
-        lblName: "اسم القطعة *",
-        lblCategory: "القسم *",
-        catMen: "قسم رجالي",
-        catWomen: "قسم نسواني",
-        lblPrice: "السعر والعملة *",
-        currUsd: "دولار ($)",
-        currSyp: "ليرة سورية (ل.س)",
-        lblImagesUpload: "صور المنتج (من الجهاز — 3 صور كحد أقصى)",
-        pickImgs: "اختيار صور (حتى 3)",
-        imgCount: (n) => `${n} / 3 صور مختارة`,
-        maxImgsAlert: "يمكنك إضافة 3 صور كحد أقصى للمنتج.",
-        lblColors: "الألوان (مفصولة بفاصلة)",
-        lblSizes: "المقاسات (مفصولة بفاصلة)",
-        lblDesc: "التفاصيل والخامة",
-        submitAdd: "حفظ القطعة",
-        addedOk: "تمت إضافة القطعة بنجاح ✓",
-        addErr: "تعذر إضافة القطعة، تأكد من البيانات.",
-        listTitle: "القطع المتوفرة في المتجر",
-        emptyList: "لا توجد قطع مضافة حالياً.",
-        editBtn: "تعديل",
-        deleteBtn: "حذف",
-        confirmDelete: "هل أنت متأكد من حذف هذه القطعة؟",
-        editTitle: "تعديل القطعة",
-        saveEdit: "حفظ التعديلات",
-        settingsTitle: "إعدادات الإدارة",
-        langLabel: "اللغة / Language",
-        langDesc: "اختر لغة لوحة الإدارة: العربية أو الإنجليزية",
-        themeLabel: "المظهر الليلي / النهاري",
-        themeDesc: "تبديل بين الوضع الداكن والفاتح"
-      },
-      en: {
-        pageTitle: "NOON ZOE — Store Admin",
-        headerTag: "Apparel Admin Panel",
-        viewStore: "View Store",
-        settings: "Settings",
-        tabAdd: "Add Item",
-        tabList: "Listed Items",
-        addTitle: "Add New Apparel Item",
-        lblName: "Item Name *",
-        lblCategory: "Section *",
-        catMen: "Men's Section",
-        catWomen: "Women's Section",
-        lblPrice: "Price & Currency *",
-        currUsd: "USD ($)",
-        currSyp: "SYP",
-        lblImagesUpload: "Product Photos (from device — max 3 photos)",
-        pickImgs: "Choose Photos (up to 3)",
-        imgCount: (n) => `${n} / 3 photos selected`,
-        maxImgsAlert: "You can add up to 3 photos per item.",
-        lblColors: "Colors (comma-separated)",
-        lblSizes: "Sizes (comma-separated)",
-        lblDesc: "Details & Fabric",
-        submitAdd: "Save Item",
-        addedOk: "Item added successfully ✓",
-        addErr: "Could not add item, please check fields.",
-        listTitle: "Items Available in Store",
-        emptyList: "No items added yet.",
-        editBtn: "Edit",
-        deleteBtn: "Delete",
-        confirmDelete: "Are you sure you want to delete this item?",
-        editTitle: "Edit Item",
-        saveEdit: "Save Changes",
-        settingsTitle: "Admin Settings",
-        langLabel: "Language / اللغة",
-        langDesc: "Choose admin panel language: Arabic or English",
-        themeLabel: "Dark / Light Theme",
-        themeDesc: "Toggle between dark and light mode"
+    let allProducts = [];
+    let editingProductId = null;
+
+    // حالة المربعات الثلاثة للصور: كل مربع يحتوي على { file: File|null, existingUrl: string }
+    const slotsState = [
+      { file: null, existingUrl: "" },
+      { file: null, existingUrl: "" },
+      { file: null, existingUrl: "" }
+    ];
+
+    function setSlotPreview(idx, srcOrDataUrl) {
+      const box = document.getElementById(`previewBox${idx}`);
+      if (!box) return;
+      if (srcOrDataUrl) {
+        box.innerHTML = `<img src="${srcOrDataUrl}" alt="معاينة ${idx + 1}">`;
+      } else {
+        box.textContent = "لا توجد صورة";
       }
-    };
-
-    let currentLang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
-    let currentPanel = "addPanel";
-    let isHandlingPopState = false;
-    let adminProducts = [];
-    let addSelectedImages = [];
-    let editSelectedImages = [];
-
-    const editModal = document.getElementById("editModal");
-    const settingsModal = document.getElementById("settingsModal");
-    const adminLightbox = document.getElementById("adminLightbox");
-    const adminLightboxImg = document.getElementById("adminLightboxImg");
-
-    function t(key, arg) {
-      const val = (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
-      return typeof val === "function" ? val(arg) : val;
     }
 
-    function localizeCat(cat) {
-      if (cat === "قسم رجالي") return t("catMen");
-      if (cat === "قسم نسواني") return t("catWomen");
-      return cat;
-    }
-
-    function formatItemPrice(price, curr) {
-      const num = Number(price) || 0;
-      if (curr === "SYP") {
-        return `${num.toLocaleString("en-US")} ${currentLang === "en" ? "SYP" : "ل.س"}`;
+    function resetAllSlots() {
+      for (let i = 0; i < 3; i++) {
+        slotsState[i].file = null;
+        slotsState[i].existingUrl = "";
+        const inp = document.getElementById(`slotFile${i}`);
+        if (inp) inp.value = "";
+        setSlotPreview(i, "");
       }
-      return `$${num.toLocaleString("en-US")}`;
     }
 
-    // Compress image from device file into compact dataURL
-    function compressImageFile(file, maxDim = 900, quality = 0.72) {
-      return new Promise((resolve, reject) => {
+    for (let i = 0; i < 3; i++) {
+      const fileInp = document.getElementById(`slotFile${i}`);
+      const clearBtn = document.getElementById(`clearSlot${i}`);
+
+      fileInp.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        slotsState[i].file = file;
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = (ev) => setSlotPreview(i, ev.target.result);
+        reader.readAsDataURL(file);
+      });
+
+      clearBtn.addEventListener("click", () => {
+        slotsState[i].file = null;
+        slotsState[i].existingUrl = "";
+        fileInp.value = "";
+        setSlotPreview(i, "");
+      });
+    }
+
+    function compressProductImageToBase64(file, maxSide = 720, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith("image/")) {
+          reject(new Error("الملف المختار ليس صورة صالحة."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              if (width > height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
-              }
-            }
+            const longest = Math.max(img.width || 1, img.height || 1);
+            const ratio = longest > maxSide ? maxSide / longest : 1;
             const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
+            canvas.width = Math.max(1, Math.round((img.width || maxSide) * ratio));
+            canvas.height = Math.max(1, Math.round((img.height || maxSide) * ratio));
             const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const base64Only = dataUrl.split(",")[1];
+            if (!base64Only) {
+              reject(new Error("تعذر تجهيز بيانات الصورة للرفع."));
+              return;
+            }
+            resolve(base64Only);
           };
-          img.onerror = reject;
-          img.src = reader.result;
+          img.onerror = () => reject(new Error("تعذر قراءة أبعاد الصورة."));
+          img.src = ev.target.result;
         };
-        reader.onerror = reject;
+        reader.onerror = () => reject(new Error("تعذر قراءة ملف الصورة من الجهاز."));
         reader.readAsDataURL(file);
       });
     }
 
-    function renderSelectedImagesPreview(list, gridEl, hintEl, onRemove) {
-      if (hintEl) hintEl.textContent = t("imgCount", list.length);
-      if (!gridEl) return;
-      gridEl.innerHTML = "";
-      list.forEach((src, idx) => {
-        const card = document.createElement("div");
-        card.className = "selected-img-card";
-        card.innerHTML = `
-          <img src="${src}" alt="Photo ${idx + 1}">
-          <button type="button" class="remove-img-btn" title="✕">✕</button>
-        `;
-        card.querySelector(".remove-img-btn").addEventListener("click", () => onRemove(idx));
-        gridEl.appendChild(card);
+    async function uploadProductImageToImgBB(file) {
+      const base64Image = await compressProductImageToBase64(file);
+      const formData = new URLSearchParams();
+      formData.append("key", IMGBB_API_KEY);
+      formData.append("image", base64Image);
+
+      const response = await fetch("https://api.imgbb.com/1/upload", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: formData.toString()
       });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success || !result?.data?.url) {
+        throw new Error(result?.error?.message || "تعذر رفع الصورة على ImgBB.");
+      }
+      return result.data.url;
     }
 
-    async function handleFilesSelection(filesList, currentArr, maxAllowed, onUpdated) {
-      const files = Array.from(filesList || []);
-      if (!files.length) return;
-
-      const remainingSlots = maxAllowed - currentArr.length;
-      if (remainingSlots <= 0) {
-        alert(t("maxImgsAlert"));
-        return;
+    function explainFirebaseError(err) {
+      const code = err?.code || "";
+      if (code.includes("permission-denied") || code.includes("unauthorized")) {
+        return "مرفوض بسبب قواعد الصلاحيات في Firestore.";
       }
-
-      const chosen = files.slice(0, remainingSlots);
-      if (files.length > remainingSlots) {
-        alert(t("maxImgsAlert"));
-      }
-
-      for (const f of chosen) {
-        try {
-          const compressed = await compressImageFile(f);
-          currentArr.push(compressed);
-        } catch (_) {}
-      }
-      onUpdated();
+      return err?.message || "حدث خطأ أثناء الحفظ.";
     }
 
-    const addImgsInput = document.getElementById("addImgsInput");
-    document.getElementById("pickAddImgsBtn").addEventListener("click", () => addImgsInput.click());
-    addImgsInput.addEventListener("change", async (e) => {
-      await handleFilesSelection(e.target.files, addSelectedImages, MAX_IMAGES, () => {
-        renderSelectedImagesPreview(
-          addSelectedImages,
-          document.getElementById("addSelectedImgsGrid"),
-          document.getElementById("addImgCountHint"),
-          (idx) => {
-            addSelectedImages.splice(idx, 1);
-            renderSelectedImagesPreview(
-              addSelectedImages,
-              document.getElementById("addSelectedImgsGrid"),
-              document.getElementById("addImgCountHint"),
-              arguments.callee
-            );
-          }
-        );
-      });
-      e.target.value = "";
+    document.getElementById("togglePassEye").addEventListener("click", () => {
+      const passInp = document.getElementById("adminPassword");
+      passInp.type = passInp.type === "password" ? "text" : "password";
     });
 
-    function refreshAddPreviews() {
-      renderSelectedImagesPreview(
-        addSelectedImages,
-        document.getElementById("addSelectedImgsGrid"),
-        document.getElementById("addImgCountHint"),
-        (idx) => {
-          addSelectedImages.splice(idx, 1);
-          refreshAddPreviews();
-        }
-      );
+    const adminLoginCard = document.getElementById("adminLoginCard");
+    const adminDashboardCard = document.getElementById("adminDashboardCard");
+    const adminListCard = document.getElementById("adminListCard");
+    const adminAuthError = document.getElementById("adminAuthError");
+    const addProductForm = document.getElementById("addProductForm");
+    const publishProductBtn = document.getElementById("publishProductBtn");
+    const editModeBanner = document.getElementById("editModeBanner");
+    const editingProductName = document.getElementById("editingProductName");
+
+    function resetProductFormState() {
+      editingProductId = null;
+      addProductForm.reset();
+      resetAllSlots();
+      editModeBanner.style.display = "none";
+      editingProductName.textContent = "";
+      publishProductBtn.textContent = "+ نشر المنتج في المتجر";
     }
 
-    const editImgsInput = document.getElementById("editImgsInput");
-    document.getElementById("pickEditImgsBtn").addEventListener("click", () => editImgsInput.click());
-    editImgsInput.addEventListener("change", async (e) => {
-      await handleFilesSelection(e.target.files, editSelectedImages, MAX_IMAGES, refreshEditPreviews);
-      e.target.value = "";
+    function startEditingProduct(product) {
+      editingProductId = product.id;
+      document.getElementById("pName").value = product.name || "";
+      document.getElementById("pCategory").value = product.category || "قسم رجالي";
+      document.getElementById("pPrice").value = Number(product.price) || "";
+      document.getElementById("pColors").value = Array.isArray(product.colors) ? product.colors.join("، ") : "";
+      document.getElementById("pSizes").value = Array.isArray(product.sizes) ? product.sizes.join("، ") : "";
+      document.getElementById("pDesc").value = product.description || "";
+
+      resetAllSlots();
+      const existingImgs = Array.isArray(product.images) && product.images.length
+        ? product.images.slice(0, 3)
+        : (product.image ? [product.image] : []);
+
+      existingImgs.forEach((url, idx) => {
+        if (url && !url.startsWith("data:")) {
+          slotsState[idx].existingUrl = url;
+          setSlotPreview(idx, url);
+        }
+      });
+
+      editingProductName.textContent = product.name || "";
+      editModeBanner.style.display = "flex";
+      publishProductBtn.textContent = "💾 حفظ تعديلات المنتج";
+      addProductForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetProductFormState);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        adminLoginCard.style.display = "none";
+        adminDashboardCard.style.display = "block";
+        adminListCard.style.display = "block";
+        renderAdminProductsList();
+      } else {
+        resetProductFormState();
+        adminLoginCard.style.display = "block";
+        adminDashboardCard.style.display = "none";
+        adminListCard.style.display = "none";
+      }
     });
 
-    function refreshEditPreviews() {
-      renderSelectedImagesPreview(
-        editSelectedImages,
-        document.getElementById("editSelectedImgsGrid"),
-        document.getElementById("editImgCountHint"),
-        (idx) => {
-          editSelectedImages.splice(idx, 1);
-          refreshEditPreviews();
-        }
-      );
-    }
-
-    // Device Back Button & History Management
-    function getOpenOverlay() {
-      if (adminLightbox.classList.contains("open")) return "lightbox";
-      if (editModal.classList.contains("open")) return "editModal";
-      if (settingsModal.classList.contains("open")) return "settingsModal";
-      return null;
-    }
-
-    function closeOverlayDirect(name) {
-      if (name === "lightbox") adminLightbox.classList.remove("open");
-      if (name === "editModal") editModal.classList.remove("open");
-      if (name === "settingsModal") settingsModal.classList.remove("open");
-    }
-
-    function ensureRootState() {
+    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPassword").value;
+      adminAuthError.textContent = "";
       try {
-        if (!history.state || !history.state.kind) {
-          history.replaceState({ kind: "root", panel: "addPanel" }, "", window.location.href);
-          if (currentPanel !== "addPanel") {
-            history.pushState({ kind: "panel", panel: currentPanel }, "", window.location.href);
-          }
-        }
-      } catch (_) {}
-    }
-
-    function applyPanelState(panelId) {
-      currentPanel = panelId;
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(panelId)?.classList.add("active");
-      document.querySelector(`.tab-btn[data-panel="${panelId}"]`)?.classList.add("active");
-    }
-
-    function switchPanel(panelId, record = true) {
-      ensureRootState();
-      const changed = currentPanel !== panelId;
-      applyPanelState(panelId);
-      if (record && changed && !isHandlingPopState) {
-        try {
-          history.pushState(
-            panelId === "addPanel" ? { kind: "root", panel: "addPanel" } : { kind: "panel", panel: panelId },
-            "",
-            window.location.href
-          );
-        } catch (_) {}
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (_) {
+        adminAuthError.textContent = "البريد الإلكتروني أو كلمة السر غير صحيحة.";
       }
-    }
-
-    function openOverlay(el, name) {
-      ensureRootState();
-      if (!el.classList.contains("open")) {
-        el.classList.add("open");
-        try {
-          history.pushState({ kind: "overlay", overlay: name }, "", window.location.href);
-        } catch (_) {}
-      }
-    }
-
-    function closeOverlay(el, name) {
-      if (el.classList.contains("open")) {
-        el.classList.remove("open");
-        if (history.state && history.state.kind === "overlay" && history.state.overlay === name) {
-          history.back();
-        }
-      }
-    }
-
-    window.addEventListener("popstate", (event) => {
-      isHandlingPopState = true;
-      const openOv = getOpenOverlay();
-      if (openOv) {
-        closeOverlayDirect(openOv);
-        isHandlingPopState = false;
-        return;
-      }
-      const st = event.state;
-      if (st && st.kind === "panel" && st.panel) {
-        applyPanelState(st.panel);
-      } else if (currentPanel !== "addPanel") {
-        applyPanelState("addPanel");
-      }
-      isHandlingPopState = false;
     });
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchPanel(btn.dataset.panel, true));
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      resetProductFormState();
+      await signOut(auth);
     });
 
-    document.getElementById("openSettingsBtn").addEventListener("click", () => openOverlay(settingsModal, "settingsModal"));
-    document.getElementById("closeSettingsModal").addEventListener("click", () => closeOverlay(settingsModal, "settingsModal"));
-    settingsModal.addEventListener("click", (e) => {
-      if (e.target === settingsModal) closeOverlay(settingsModal, "settingsModal");
-    });
-
-    document.getElementById("closeEditModal").addEventListener("click", () => closeOverlay(editModal, "editModal"));
-    editModal.addEventListener("click", (e) => {
-      if (e.target === editModal) closeOverlay(editModal, "editModal");
-    });
-
-    adminLightbox.addEventListener("click", () => closeOverlay(adminLightbox, "lightbox"));
-
-    const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
-    document.documentElement.setAttribute("data-theme", savedTheme);
-    document.getElementById("toggleThemeBtn").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem(THEME_KEY, next);
-    });
-
-    function syncCurrencySelects() {
-      const addCurr = document.getElementById("prodCurrency");
-      const editCurr = document.getElementById("editProdCurrency");
-      [addCurr, editCurr].forEach(sel => {
-        if (!sel) return;
-        sel.options[0].textContent = t("currUsd");
-        sel.options[1].textContent = t("currSyp");
-      });
-    }
-
-    function applyAdminLanguage(lang) {
-      currentLang = lang === "en" ? "en" : "ar";
-      localStorage.setItem(LANG_KEY, currentLang);
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "en" ? "ltr" : "rtl";
-      document.title = t("pageTitle");
-
-      document.getElementById("langArBtn").className = `btn ${currentLang === "ar" ? "btn-gold" : "btn-outline"}`;
-      document.getElementById("langEnBtn").className = `btn ${currentLang === "en" ? "btn-gold" : "btn-outline"}`;
-
-      document.getElementById("adminHeaderTag").textContent = t("headerTag");
-      document.getElementById("viewStoreText").textContent = t("viewStore");
-      document.getElementById("settingsBtnText").textContent = t("settings");
-      document.getElementById("tabAddText").textContent = t("tabAdd");
-      document.getElementById("tabListText").textContent = t("tabList");
-      document.getElementById("addCardTitle").textContent = t("addTitle");
-      document.getElementById("lblName").textContent = t("lblName");
-      document.getElementById("lblCategory").textContent = t("lblCategory");
-      document.getElementById("optMen").textContent = t("catMen");
-      document.getElementById("optWomen").textContent = t("catWomen");
-      document.getElementById("lblPrice").textContent = t("lblPrice");
-      document.getElementById("lblImagesUpload").textContent = t("lblImagesUpload");
-      document.getElementById("pickAddImgsText").textContent = t("pickImgs");
-      document.getElementById("lblColors").textContent = t("lblColors");
-      document.getElementById("lblSizes").textContent = t("lblSizes");
-      document.getElementById("lblDesc").textContent = t("lblDesc");
-      document.getElementById("submitAddBtn").textContent = t("submitAdd");
-      document.getElementById("listCardTitle").textContent = t("listTitle");
-
-      document.getElementById("editModalTitle").textContent = t("editTitle");
-      document.getElementById("editLblName").textContent = t("lblName");
-      document.getElementById("editLblCategory").textContent = t("lblCategory");
-      document.getElementById("editLblPrice").textContent = t("lblPrice");
-      document.getElementById("editLblImagesUpload").textContent = t("lblImagesUpload");
-      document.getElementById("pickEditImgsText").textContent = t("pickImgs");
-      document.getElementById("editLblColors").textContent = t("lblColors");
-      document.getElementById("editLblSizes").textContent = t("lblSizes");
-      document.getElementById("editLblDesc").textContent = t("lblDesc");
-      document.getElementById("saveEditBtn").textContent = t("saveEdit");
-
-      document.getElementById("settingsTitle").textContent = t("settingsTitle");
-      document.getElementById("langLabel").textContent = t("langLabel");
-      document.getElementById("langDesc").textContent = t("langDesc");
-      document.getElementById("themeLabel").textContent = t("themeLabel");
-      document.getElementById("themeDesc").textContent = t("themeDesc");
-
-      syncCurrencySelects();
-      refreshAddPreviews();
-      refreshEditPreviews();
-      renderAdminProducts();
-    }
-
-    document.getElementById("langArBtn").addEventListener("click", () => applyAdminLanguage("ar"));
-    document.getElementById("langEnBtn").addEventListener("click", () => applyAdminLanguage("en"));
-
-    function parseCommaList(val) {
-      return String(val || "")
-        .split(/[،,]/)
-        .map(s => s.trim())
-        .filter(Boolean);
-    }
-
-    function getFirstImage(p) {
-      if (Array.isArray(p.images) && p.images.length) return p.images[0];
-      if (typeof p.image === "string" && p.image.trim()) return p.image.trim();
-      return LOGO_SRC;
-    }
-
-    // Add Product
-    document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+    addProductForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const statusEl = document.getElementById("addStatus");
-      const name = document.getElementById("prodName").value.trim();
-      const category = document.getElementById("prodCategory").value;
-      const price = parseFloat(document.getElementById("prodPrice").value) || 0;
-      const priceCurrency = document.getElementById("prodCurrency").value === "SYP" ? "SYP" : "USD";
-      const images = addSelectedImages.slice(0, MAX_IMAGES);
-      const colors = parseCommaList(document.getElementById("prodColors").value);
-      const sizes = parseCommaList(document.getElementById("prodSizes").value);
-      const description = document.getElementById("prodDesc").value.trim();
+      const name = document.getElementById("pName").value.trim();
+      const category = document.getElementById("pCategory").value;
+      const price = Number(document.getElementById("pPrice").value);
+      const colors = document.getElementById("pColors").value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      const sizes = document.getElementById("pSizes").value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      const description = document.getElementById("pDesc").value.trim();
 
-      if (!name) return;
+      publishProductBtn.disabled = true;
+      const originalBtnText = publishProductBtn.textContent;
+      publishProductBtn.textContent = "جاري رفع الصور وحفظ المنتج...";
 
       try {
-        await addDoc(collection(db, "products"), {
+        const finalImages = [];
+        for (let i = 0; i < 3; i++) {
+          const slot = slotsState[i];
+          if (slot.file) {
+            const uploadedUrl = await uploadProductImageToImgBB(slot.file);
+            finalImages.push(uploadedUrl);
+          } else if (slot.existingUrl) {
+            finalImages.push(slot.existingUrl);
+          }
+        }
+
+        const primaryImage = finalImages[0] || "noon.jpg";
+
+        const payload = {
           name,
           category,
           price,
-          priceCurrency,
-          images: images.length ? images : [LOGO_SRC],
-          image: images[0] || LOGO_SRC,
+          image: primaryImage,
+          images: finalImages.length ? finalImages : ["noon.jpg"],
           colors,
           sizes,
-          description,
-          createdAt: Date.now()
-        });
-        e.target.reset();
-        addSelectedImages = [];
-        refreshAddPreviews();
-        statusEl.style.color = "var(--success)";
-        statusEl.textContent = t("addedOk");
-      } catch (_) {
-        statusEl.style.color = "var(--danger)";
-        statusEl.textContent = t("addErr");
+          description
+        };
+
+        if (editingProductId) {
+          await updateDoc(doc(db, "products", editingProductId), payload);
+          resetProductFormState();
+          alert("تم تحديث المنتج والصور بنجاح.");
+        } else {
+          await addDoc(collection(db, "products"), {
+            ...payload,
+            createdAt: Date.now()
+          });
+          resetProductFormState();
+          alert("تم نشر المنتج بنجاح.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("تعذر حفظ المنتج:\n" + explainFirebaseError(err));
+      } finally {
+        publishProductBtn.disabled = false;
+        if (!editingProductId) {
+          publishProductBtn.textContent = originalBtnText;
+        }
       }
     });
 
-    // Render Products
-    function renderAdminProducts() {
+    function renderAdminProductsList() {
       const listEl = document.getElementById("adminProductsList");
-      if (!adminProducts.length) {
-        listEl.innerHTML = `<div style="color:var(--muted); font-size:0.9rem;">${t("emptyList")}</div>`;
+      listEl.innerHTML = "";
+      if (!allProducts.length) {
+        listEl.innerHTML = `<div style="font-size:0.86rem; color:var(--muted);">لا توجد منتجات حالياً.</div>`;
         return;
       }
 
-      listEl.innerHTML = "";
-      adminProducts.forEach(p => {
-        const imgSrc = getFirstImage(p);
+      allProducts.forEach(p => {
+        const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : ["noon.jpg"]);
         const item = document.createElement("div");
-        item.className = "prod-item";
+        item.className = "admin-list-item";
         item.innerHTML = `
-          <div>
-            <div class="prod-thumb-wrap">
-              <img src="${imgSrc}" alt="${p.name}" onerror="this.src='${LOGO_SRC}'">
+          <div class="admin-item-meta">
+            <img src="${imgs[0] || "noon.jpg"}" alt="${p.name}" class="admin-thumb" onerror="this.src='noon.jpg'">
+            <div>
+              <strong>${p.name}</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">${p.category} — $${Number(p.price) || 0} (${imgs.length} صور)</div>
             </div>
-            <div class="prod-info">
-              <div class="prod-title">${p.name}</div>
-              <div class="prod-meta">${localizeCat(p.category)}</div>
-              <div class="prod-price">${formatItemPrice(p.price, p.priceCurrency)}</div>
-            </div>
-          </div>
-          <div class="prod-actions">
-            <button type="button" class="btn btn-outline edit-btn">${t("editBtn")}</button>
-            <button type="button" class="btn btn-danger del-btn">${t("deleteBtn")}</button>
           </div>
         `;
 
-        item.querySelector(".prod-thumb-wrap").addEventListener("click", () => {
-          adminLightboxImg.src = imgSrc;
-          openOverlay(adminLightbox, "lightbox");
-        });
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "admin-item-actions";
 
-        item.querySelector(".edit-btn").addEventListener("click", () => openEditModal(p));
-        item.querySelector(".del-btn").addEventListener("click", async () => {
-          if (confirm(t("confirmDelete"))) {
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-outline";
+        editBtn.textContent = "تعديل";
+        editBtn.addEventListener("click", () => startEditingProduct(p));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger";
+        delBtn.textContent = "حذف";
+        delBtn.addEventListener("click", async () => {
+          delBtn.disabled = true;
+          try {
             await deleteDoc(doc(db, "products", p.id));
+            if (editingProductId === p.id) {
+              resetProductFormState();
+            }
+          } catch (err) {
+            alert("تعذر حذف المنتج:\n" + explainFirebaseError(err));
+            delBtn.disabled = false;
           }
         });
 
+        actionsWrap.appendChild(editBtn);
+        actionsWrap.appendChild(delBtn);
+        item.appendChild(actionsWrap);
         listEl.appendChild(item);
       });
     }
 
-    function openEditModal(p) {
-      document.getElementById("editProdId").value = p.id;
-      document.getElementById("editProdName").value = p.name || "";
-      document.getElementById("editProdCategory").value = p.category || "قسم رجالي";
-      document.getElementById("editProdPrice").value = p.price ?? 0;
-      document.getElementById("editProdCurrency").value = p.priceCurrency === "SYP" ? "SYP" : "USD";
-      editSelectedImages = Array.isArray(p.images) ? p.images.slice(0, MAX_IMAGES) : (p.image ? [p.image] : []);
-      refreshEditPreviews();
-      document.getElementById("editProdColors").value = Array.isArray(p.colors) ? p.colors.join(", ") : "";
-      document.getElementById("editProdSizes").value = Array.isArray(p.sizes) ? p.sizes.join(", ") : "";
-      document.getElementById("editProdDesc").value = p.description || "";
-      openOverlay(editModal, "editModal");
-    }
-
-    document.getElementById("editProductForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const id = document.getElementById("editProdId").value;
-      if (!id) return;
-
-      const images = editSelectedImages.slice(0, MAX_IMAGES);
-      const priceCurrency = document.getElementById("editProdCurrency").value === "SYP" ? "SYP" : "USD";
-
-      await updateDoc(doc(db, "products", id), {
-        name: document.getElementById("editProdName").value.trim(),
-        category: document.getElementById("editProdCategory").value,
-        price: parseFloat(document.getElementById("editProdPrice").value) || 0,
-        priceCurrency,
-        images: images.length ? images : [LOGO_SRC],
-        image: images[0] || LOGO_SRC,
-        colors: parseCommaList(document.getElementById("editProdColors").value),
-        sizes: parseCommaList(document.getElementById("editProdSizes").value),
-        description: document.getElementById("editProdDesc").value.trim()
-      });
-
-      closeOverlay(editModal, "editModal");
-    });
-
-    ensureRootState();
-    applyAdminLanguage(currentLang);
-
     const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
     onSnapshot(q, (snapshot) => {
-      adminProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAdminProducts();
+      allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (auth.currentUser) {
+        renderAdminProductsList();
+      }
     });
   </script>
 </body>
