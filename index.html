@@ -242,6 +242,75 @@
       font-size: 0.88rem;
     }
 
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr 125px;
+      gap: 8px;
+    }
+
+    .upload-box {
+      border: 1px dashed var(--gold);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .upload-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .upload-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .selected-imgs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .selected-img-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .selected-img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-img-btn {
+      position: absolute;
+      top: 5px;
+      inset-inline-end: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(224, 82, 82, 0.92);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .products-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -417,7 +486,7 @@
     <div class="nav-container">
       <div class="brand">
         <div class="admin-logo-wrap">
-          <img src="noon.jpg?v=20261213_8" alt="NOON ZOE" class="admin-logo-img" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261213_9" alt="NOON ZOE" class="admin-logo-img" onerror="this.parentElement.style.display='none'">
         </div>
         <div>
           <span class="brand-name">NOON ZOE ADMIN</span>
@@ -458,13 +527,14 @@
             </div>
 
             <div class="form-group">
-              <label id="lblPrice">السعر بالدولار ($) *</label>
-              <input type="number" step="0.01" min="0" id="prodPrice" class="form-control" required />
-            </div>
-
-            <div class="form-group">
-              <label id="lblImages">روابط الصور (حتى 3 روابط مفصولة بفاصلة)</label>
-              <input type="text" id="prodImages" class="form-control" placeholder="https://..." />
+              <label id="lblPrice">السعر والعملة *</label>
+              <div class="price-row">
+                <input type="number" step="any" min="0" id="prodPrice" class="form-control" required />
+                <select id="prodCurrency" class="form-control">
+                  <option value="USD">دولار ($)</option>
+                  <option value="SYP">ليرة سورية (ل.س)</option>
+                </select>
+              </div>
             </div>
 
             <div class="form-group">
@@ -475,6 +545,19 @@
             <div class="form-group">
               <label id="lblSizes">المقاسات (مفصولة بفاصلة)</label>
               <input type="text" id="prodSizes" class="form-control" placeholder="S, M, L, XL" />
+            </div>
+          </div>
+
+          <!-- Upload up to 3 images from device -->
+          <div class="form-group">
+            <label id="lblImagesUpload">صور المنتج (من الجهاز — 3 صور كحد أقصى)</label>
+            <div class="upload-box">
+              <div class="upload-header">
+                <button type="button" class="btn btn-outline" id="pickAddImgsBtn">🖼️ <span id="pickAddImgsText">اختيار صور (حتى 3)</span></button>
+                <span class="upload-hint" id="addImgCountHint">0 / 3 صور مختارة</span>
+              </div>
+              <input type="file" id="addImgsInput" accept="image/*" multiple style="display:none;" />
+              <div class="selected-imgs-grid" id="addSelectedImgsGrid"></div>
             </div>
           </div>
 
@@ -519,12 +602,25 @@
           </select>
         </div>
         <div class="form-group">
-          <label id="editLblPrice">السعر بالدولار ($) *</label>
-          <input type="number" step="0.01" min="0" id="editProdPrice" class="form-control" required />
+          <label id="editLblPrice">السعر والعملة *</label>
+          <div class="price-row">
+            <input type="number" step="any" min="0" id="editProdPrice" class="form-control" required />
+            <select id="editProdCurrency" class="form-control">
+              <option value="USD">دولار ($)</option>
+              <option value="SYP">ليرة سورية (ل.س)</option>
+            </select>
+          </div>
         </div>
         <div class="form-group">
-          <label id="editLblImages">روابط الصور (حتى 3 روابط مفصولة بفاصلة)</label>
-          <input type="text" id="editProdImages" class="form-control" />
+          <label id="editLblImagesUpload">صور المنتج (من الجهاز — 3 صور كحد أقصى)</label>
+          <div class="upload-box">
+            <div class="upload-header">
+              <button type="button" class="btn btn-outline" id="pickEditImgsBtn">🖼️ <span id="pickEditImgsText">اختيار صور (حتى 3)</span></button>
+              <span class="upload-hint" id="editImgCountHint">0 / 3 صور مختارة</span>
+            </div>
+            <input type="file" id="editImgsInput" accept="image/*" multiple style="display:none;" />
+            <div class="selected-imgs-grid" id="editSelectedImgsGrid"></div>
+          </div>
         </div>
         <div class="form-group">
           <label id="editLblColors">الألوان</label>
@@ -543,7 +639,7 @@
     </div>
   </div>
 
-  <!-- Settings Modal (No currency/instant-dollar switcher; includes Language switcher) -->
+  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="modal-top">
@@ -553,7 +649,7 @@
 
       <div style="display:flex; justify-content:center; margin-bottom:14px;">
         <div class="admin-logo-wrap" style="width:68px; height:68px;">
-          <img src="noon.jpg?v=20261213_8" alt="NOON ZOE" class="admin-logo-img" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261213_9" alt="NOON ZOE" class="admin-logo-img" onerror="this.parentElement.style.display='none'">
         </div>
       </div>
 
@@ -604,7 +700,8 @@
 
     const LANG_KEY = "noon_zoe_admin_lang";
     const THEME_KEY = "noon_zoe_admin_theme";
-    const LOGO_SRC = "noon.jpg?v=20261213_8";
+    const LOGO_SRC = "noon.jpg?v=20261213_9";
+    const MAX_IMAGES = 3;
 
     const I18N = {
       ar: {
@@ -619,8 +716,13 @@
         lblCategory: "القسم *",
         catMen: "قسم رجالي",
         catWomen: "قسم نسواني",
-        lblPrice: "السعر بالدولار ($) *",
-        lblImages: "روابط الصور (حتى 3 روابط مفصولة بفاصلة)",
+        lblPrice: "السعر والعملة *",
+        currUsd: "دولار ($)",
+        currSyp: "ليرة سورية (ل.س)",
+        lblImagesUpload: "صور المنتج (من الجهاز — 3 صور كحد أقصى)",
+        pickImgs: "اختيار صور (حتى 3)",
+        imgCount: (n) => `${n} / 3 صور مختارة`,
+        maxImgsAlert: "يمكنك إضافة 3 صور كحد أقصى للمنتج.",
         lblColors: "الألوان (مفصولة بفاصلة)",
         lblSizes: "المقاسات (مفصولة بفاصلة)",
         lblDesc: "التفاصيل والخامة",
@@ -652,8 +754,13 @@
         lblCategory: "Section *",
         catMen: "Men's Section",
         catWomen: "Women's Section",
-        lblPrice: "Price in USD ($) *",
-        lblImages: "Image URLs (up to 3, comma-separated)",
+        lblPrice: "Price & Currency *",
+        currUsd: "USD ($)",
+        currSyp: "SYP",
+        lblImagesUpload: "Product Photos (from device — max 3 photos)",
+        pickImgs: "Choose Photos (up to 3)",
+        imgCount: (n) => `${n} / 3 photos selected`,
+        maxImgsAlert: "You can add up to 3 photos per item.",
         lblColors: "Colors (comma-separated)",
         lblSizes: "Sizes (comma-separated)",
         lblDesc: "Details & Fabric",
@@ -679,20 +786,156 @@
     let currentPanel = "addPanel";
     let isHandlingPopState = false;
     let adminProducts = [];
+    let addSelectedImages = [];
+    let editSelectedImages = [];
 
     const editModal = document.getElementById("editModal");
     const settingsModal = document.getElementById("settingsModal");
     const adminLightbox = document.getElementById("adminLightbox");
     const adminLightboxImg = document.getElementById("adminLightboxImg");
 
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
+    function t(key, arg) {
+      const val = (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
+      return typeof val === "function" ? val(arg) : val;
     }
 
     function localizeCat(cat) {
       if (cat === "قسم رجالي") return t("catMen");
       if (cat === "قسم نسواني") return t("catWomen");
       return cat;
+    }
+
+    function formatItemPrice(price, curr) {
+      const num = Number(price) || 0;
+      if (curr === "SYP") {
+        return `${num.toLocaleString("en-US")} ${currentLang === "en" ? "SYP" : "ل.س"}`;
+      }
+      return `$${num.toLocaleString("en-US")}`;
+    }
+
+    // Compress image from device file into compact dataURL
+    function compressImageFile(file, maxDim = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderSelectedImagesPreview(list, gridEl, hintEl, onRemove) {
+      if (hintEl) hintEl.textContent = t("imgCount", list.length);
+      if (!gridEl) return;
+      gridEl.innerHTML = "";
+      list.forEach((src, idx) => {
+        const card = document.createElement("div");
+        card.className = "selected-img-card";
+        card.innerHTML = `
+          <img src="${src}" alt="Photo ${idx + 1}">
+          <button type="button" class="remove-img-btn" title="✕">✕</button>
+        `;
+        card.querySelector(".remove-img-btn").addEventListener("click", () => onRemove(idx));
+        gridEl.appendChild(card);
+      });
+    }
+
+    async function handleFilesSelection(filesList, currentArr, maxAllowed, onUpdated) {
+      const files = Array.from(filesList || []);
+      if (!files.length) return;
+
+      const remainingSlots = maxAllowed - currentArr.length;
+      if (remainingSlots <= 0) {
+        alert(t("maxImgsAlert"));
+        return;
+      }
+
+      const chosen = files.slice(0, remainingSlots);
+      if (files.length > remainingSlots) {
+        alert(t("maxImgsAlert"));
+      }
+
+      for (const f of chosen) {
+        try {
+          const compressed = await compressImageFile(f);
+          currentArr.push(compressed);
+        } catch (_) {}
+      }
+      onUpdated();
+    }
+
+    const addImgsInput = document.getElementById("addImgsInput");
+    document.getElementById("pickAddImgsBtn").addEventListener("click", () => addImgsInput.click());
+    addImgsInput.addEventListener("change", async (e) => {
+      await handleFilesSelection(e.target.files, addSelectedImages, MAX_IMAGES, () => {
+        renderSelectedImagesPreview(
+          addSelectedImages,
+          document.getElementById("addSelectedImgsGrid"),
+          document.getElementById("addImgCountHint"),
+          (idx) => {
+            addSelectedImages.splice(idx, 1);
+            renderSelectedImagesPreview(
+              addSelectedImages,
+              document.getElementById("addSelectedImgsGrid"),
+              document.getElementById("addImgCountHint"),
+              arguments.callee
+            );
+          }
+        );
+      });
+      e.target.value = "";
+    });
+
+    function refreshAddPreviews() {
+      renderSelectedImagesPreview(
+        addSelectedImages,
+        document.getElementById("addSelectedImgsGrid"),
+        document.getElementById("addImgCountHint"),
+        (idx) => {
+          addSelectedImages.splice(idx, 1);
+          refreshAddPreviews();
+        }
+      );
+    }
+
+    const editImgsInput = document.getElementById("editImgsInput");
+    document.getElementById("pickEditImgsBtn").addEventListener("click", () => editImgsInput.click());
+    editImgsInput.addEventListener("change", async (e) => {
+      await handleFilesSelection(e.target.files, editSelectedImages, MAX_IMAGES, refreshEditPreviews);
+      e.target.value = "";
+    });
+
+    function refreshEditPreviews() {
+      renderSelectedImagesPreview(
+        editSelectedImages,
+        document.getElementById("editSelectedImgsGrid"),
+        document.getElementById("editImgCountHint"),
+        (idx) => {
+          editSelectedImages.splice(idx, 1);
+          refreshEditPreviews();
+        }
+      );
     }
 
     // Device Back Button & History Management
@@ -796,7 +1039,6 @@
 
     adminLightbox.addEventListener("click", () => closeOverlay(adminLightbox, "lightbox"));
 
-    // Theme
     const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
     document.documentElement.setAttribute("data-theme", savedTheme);
     document.getElementById("toggleThemeBtn").addEventListener("click", () => {
@@ -805,7 +1047,16 @@
       localStorage.setItem(THEME_KEY, next);
     });
 
-    // Language
+    function syncCurrencySelects() {
+      const addCurr = document.getElementById("prodCurrency");
+      const editCurr = document.getElementById("editProdCurrency");
+      [addCurr, editCurr].forEach(sel => {
+        if (!sel) return;
+        sel.options[0].textContent = t("currUsd");
+        sel.options[1].textContent = t("currSyp");
+      });
+    }
+
     function applyAdminLanguage(lang) {
       currentLang = lang === "en" ? "en" : "ar";
       localStorage.setItem(LANG_KEY, currentLang);
@@ -827,18 +1078,20 @@
       document.getElementById("optMen").textContent = t("catMen");
       document.getElementById("optWomen").textContent = t("catWomen");
       document.getElementById("lblPrice").textContent = t("lblPrice");
-      document.getElementById("lblImages").textContent = t("lblImages");
+      document.getElementById("lblImagesUpload").textContent = t("lblImagesUpload");
+      document.getElementById("pickAddImgsText").textContent = t("pickImgs");
       document.getElementById("lblColors").textContent = t("lblColors");
       document.getElementById("lblSizes").textContent = t("lblSizes");
       document.getElementById("lblDesc").textContent = t("lblDesc");
-      document.getElementById("submitAdd").textContent = t("submitAdd");
+      document.getElementById("submitAddBtn").textContent = t("submitAdd");
       document.getElementById("listCardTitle").textContent = t("listTitle");
 
       document.getElementById("editModalTitle").textContent = t("editTitle");
       document.getElementById("editLblName").textContent = t("lblName");
       document.getElementById("editLblCategory").textContent = t("lblCategory");
       document.getElementById("editLblPrice").textContent = t("lblPrice");
-      document.getElementById("editLblImages").textContent = t("lblImages");
+      document.getElementById("editLblImagesUpload").textContent = t("lblImagesUpload");
+      document.getElementById("pickEditImgsText").textContent = t("pickImgs");
       document.getElementById("editLblColors").textContent = t("lblColors");
       document.getElementById("editLblSizes").textContent = t("lblSizes");
       document.getElementById("editLblDesc").textContent = t("lblDesc");
@@ -850,18 +1103,20 @@
       document.getElementById("themeLabel").textContent = t("themeLabel");
       document.getElementById("themeDesc").textContent = t("themeDesc");
 
+      syncCurrencySelects();
+      refreshAddPreviews();
+      refreshEditPreviews();
       renderAdminProducts();
     }
 
     document.getElementById("langArBtn").addEventListener("click", () => applyAdminLanguage("ar"));
     document.getElementById("langEnBtn").addEventListener("click", () => applyAdminLanguage("en"));
 
-    function parseCommaList(val, limit = null) {
-      const arr = String(val || "")
+    function parseCommaList(val) {
+      return String(val || "")
         .split(/[،,]/)
         .map(s => s.trim())
         .filter(Boolean);
-      return limit ? arr.slice(0, limit) : arr;
     }
 
     function getFirstImage(p) {
@@ -877,7 +1132,8 @@
       const name = document.getElementById("prodName").value.trim();
       const category = document.getElementById("prodCategory").value;
       const price = parseFloat(document.getElementById("prodPrice").value) || 0;
-      const images = parseCommaList(document.getElementById("prodImages").value, 3);
+      const priceCurrency = document.getElementById("prodCurrency").value === "SYP" ? "SYP" : "USD";
+      const images = addSelectedImages.slice(0, MAX_IMAGES);
       const colors = parseCommaList(document.getElementById("prodColors").value);
       const sizes = parseCommaList(document.getElementById("prodSizes").value);
       const description = document.getElementById("prodDesc").value.trim();
@@ -889,6 +1145,7 @@
           name,
           category,
           price,
+          priceCurrency,
           images: images.length ? images : [LOGO_SRC],
           image: images[0] || LOGO_SRC,
           colors,
@@ -897,6 +1154,8 @@
           createdAt: Date.now()
         });
         e.target.reset();
+        addSelectedImages = [];
+        refreshAddPreviews();
         statusEl.style.color = "var(--success)";
         statusEl.textContent = t("addedOk");
       } catch (_) {
@@ -926,7 +1185,7 @@
             <div class="prod-info">
               <div class="prod-title">${p.name}</div>
               <div class="prod-meta">${localizeCat(p.category)}</div>
-              <div class="prod-price">$${Number(p.price || 0).toLocaleString("en-US")}</div>
+              <div class="prod-price">${formatItemPrice(p.price, p.priceCurrency)}</div>
             </div>
           </div>
           <div class="prod-actions">
@@ -956,7 +1215,9 @@
       document.getElementById("editProdName").value = p.name || "";
       document.getElementById("editProdCategory").value = p.category || "قسم رجالي";
       document.getElementById("editProdPrice").value = p.price ?? 0;
-      document.getElementById("editProdImages").value = Array.isArray(p.images) ? p.images.join(", ") : (p.image || "");
+      document.getElementById("editProdCurrency").value = p.priceCurrency === "SYP" ? "SYP" : "USD";
+      editSelectedImages = Array.isArray(p.images) ? p.images.slice(0, MAX_IMAGES) : (p.image ? [p.image] : []);
+      refreshEditPreviews();
       document.getElementById("editProdColors").value = Array.isArray(p.colors) ? p.colors.join(", ") : "";
       document.getElementById("editProdSizes").value = Array.isArray(p.sizes) ? p.sizes.join(", ") : "";
       document.getElementById("editProdDesc").value = p.description || "";
@@ -968,11 +1229,14 @@
       const id = document.getElementById("editProdId").value;
       if (!id) return;
 
-      const images = parseCommaList(document.getElementById("editProdImages").value, 3);
+      const images = editSelectedImages.slice(0, MAX_IMAGES);
+      const priceCurrency = document.getElementById("editProdCurrency").value === "SYP" ? "SYP" : "USD";
+
       await updateDoc(doc(db, "products", id), {
         name: document.getElementById("editProdName").value.trim(),
         category: document.getElementById("editProdCategory").value,
         price: parseFloat(document.getElementById("editProdPrice").value) || 0,
+        priceCurrency,
         images: images.length ? images : [LOGO_SRC],
         image: images[0] || LOGO_SRC,
         colors: parseCommaList(document.getElementById("editProdColors").value),
