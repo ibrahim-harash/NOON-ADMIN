@@ -64,7 +64,9 @@
     .brand-row img {
       width: 44px;
       height: 44px;
-      object-fit: contain;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
     }
 
     .brand-row h1 {
@@ -125,7 +127,6 @@
       padding: 4px;
     }
 
-    /* 3 مربعات للصور */
     .three-img-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -188,9 +189,9 @@
       font-family: 'Cairo', sans-serif;
       border: none;
       border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -268,13 +269,13 @@
   <div class="admin-shell">
     <div class="top-bar">
       <div class="brand-row">
-        <img src="noon.jpg" alt="NOON ZOE" onerror="this.style.display='none'">
+        <img src="https://ibrahim-harash.github.io/NOON-ZOE/noon.jpg" alt="NOON ZOE" onerror="this.style.display='none'">
         <div>
           <h1>لوحة تحكم الأدمن — NOON ZOE</h1>
-          <span style="font-size:0.78rem; color:var(--muted);">صفحة إدارة مستقلة للمنتجات والصور</span>
+          <span style="font-size:0.78rem; color:var(--muted);">إضافة وتعديل وحذف الألبسة</span>
         </div>
       </div>
-      <a href="index.html" class="btn btn-outline">🛍️ الانتقال إلى المتجر</a>
+      <a href="https://ibrahim-harash.github.io/NOON-ZOE/?view=products&category=%D8%A7%D9%84%D9%83%D9%84" class="btn btn-outline" id="goToStoreTopBtn">🛍️ الذهاب إلى المتجر</a>
     </div>
 
     <!-- Login Card -->
@@ -327,9 +328,8 @@
         </div>
 
         <div class="form-group">
-          <label>صور المنتج (3 مربعات كحد أقصى — اختياري لكل مربع)</label>
+          <label>صور المنتج (3 مربعات كحد أقصى)</label>
           <div class="three-img-grid">
-            <!-- مربع الصورة 1 -->
             <div class="img-slot-box">
               <span class="img-slot-label">الصورة 1</span>
               <div class="img-slot-preview" id="previewBox0">لا توجد صورة</div>
@@ -337,7 +337,6 @@
               <button type="button" class="btn btn-outline" id="clearSlot0" style="padding:3px 8px; font-size:0.72rem;">إزالة</button>
             </div>
 
-            <!-- مربع الصورة 2 -->
             <div class="img-slot-box">
               <span class="img-slot-label">الصورة 2</span>
               <div class="img-slot-preview" id="previewBox1">لا توجد صورة</div>
@@ -345,7 +344,6 @@
               <button type="button" class="btn btn-outline" id="clearSlot1" style="padding:3px 8px; font-size:0.72rem;">إزالة</button>
             </div>
 
-            <!-- مربع الصورة 3 -->
             <div class="img-slot-box">
               <span class="img-slot-label">الصورة 3</span>
               <div class="img-slot-preview" id="previewBox2">لا توجد صورة</div>
@@ -370,7 +368,7 @@
           <textarea id="pDesc" class="form-control" rows="3" required placeholder="اكتب تفاصيل القماش والمقاس والمواصفات..."></textarea>
         </div>
 
-        <button type="submit" id="publishProductBtn" class="btn btn-gold" style="width:100%;">+ نشر المنتج في المتجر</button>
+        <button type="submit" id="publishProductBtn" class="btn btn-gold" style="width:100%;">نشر إلى المتجر</button>
       </form>
     </div>
 
@@ -400,11 +398,19 @@
     const db = getFirestore(app);
 
     const IMGBB_API_KEY = "cb296166f9fcb1013514d47a9ed39071";
+    const FALLBACK_LOGO_URL = "https://ibrahim-harash.github.io/NOON-ZOE/noon.jpg";
+    const STORE_BASE_URL = "https://ibrahim-harash.github.io/NOON-ZOE/";
+
+    function buildStoreRedirectUrl(category) {
+      const sep = STORE_BASE_URL.includes("?") ? "&" : "?";
+      return `${STORE_BASE_URL}${sep}view=products&category=${encodeURIComponent(category || "الكل")}`;
+    }
+
+    document.getElementById("goToStoreTopBtn").href = buildStoreRedirectUrl("الكل");
 
     let allProducts = [];
     let editingProductId = null;
 
-    // حالة المربعات الثلاثة للصور: كل مربع يحتوي على { file: File|null, existingUrl: string }
     const slotsState = [
       { file: null, existingUrl: "" },
       { file: null, existingUrl: "" },
@@ -534,7 +540,7 @@
       resetAllSlots();
       editModeBanner.style.display = "none";
       editingProductName.textContent = "";
-      publishProductBtn.textContent = "+ نشر المنتج في المتجر";
+      publishProductBtn.textContent = "نشر إلى المتجر";
     }
 
     function startEditingProduct(product) {
@@ -560,7 +566,7 @@
 
       editingProductName.textContent = product.name || "";
       editModeBanner.style.display = "flex";
-      publishProductBtn.textContent = "💾 حفظ تعديلات المنتج";
+      publishProductBtn.textContent = "💾 حفظ التعديل والانتقال للمتجر";
       addProductForm.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -606,8 +612,7 @@
       const description = document.getElementById("pDesc").value.trim();
 
       publishProductBtn.disabled = true;
-      const originalBtnText = publishProductBtn.textContent;
-      publishProductBtn.textContent = "جاري رفع الصور وحفظ المنتج...";
+      publishProductBtn.textContent = "جاري النشر والانتقال إلى المتجر...";
 
       try {
         const finalImages = [];
@@ -621,14 +626,14 @@
           }
         }
 
-        const primaryImage = finalImages[0] || "noon.jpg";
+        const primaryImage = finalImages[0] || FALLBACK_LOGO_URL;
 
         const payload = {
           name,
           category,
           price,
           image: primaryImage,
-          images: finalImages.length ? finalImages : ["noon.jpg"],
+          images: finalImages.length ? finalImages : [FALLBACK_LOGO_URL],
           colors,
           sizes,
           description
@@ -636,24 +641,19 @@
 
         if (editingProductId) {
           await updateDoc(doc(db, "products", editingProductId), payload);
-          resetProductFormState();
-          alert("تم تحديث المنتج والصور بنجاح.");
         } else {
           await addDoc(collection(db, "products"), {
             ...payload,
             createdAt: Date.now()
           });
-          resetProductFormState();
-          alert("تم نشر المنتج بنجاح.");
         }
+
+        window.location.href = buildStoreRedirectUrl(category);
       } catch (err) {
         console.error(err);
-        alert("تعذر حفظ المنتج:\n" + explainFirebaseError(err));
-      } finally {
+        alert("تعذر نشر المنتج:\n" + explainFirebaseError(err));
         publishProductBtn.disabled = false;
-        if (!editingProductId) {
-          publishProductBtn.textContent = originalBtnText;
-        }
+        publishProductBtn.textContent = editingProductId ? "💾 حفظ التعديل والانتقال للمتجر" : "نشر إلى المتجر";
       }
     });
 
@@ -666,12 +666,12 @@
       }
 
       allProducts.forEach(p => {
-        const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : ["noon.jpg"]);
+        const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [FALLBACK_LOGO_URL]);
         const item = document.createElement("div");
         item.className = "admin-list-item";
         item.innerHTML = `
           <div class="admin-item-meta">
-            <img src="${imgs[0] || "noon.jpg"}" alt="${p.name}" class="admin-thumb" onerror="this.src='noon.jpg'">
+            <img src="${imgs[0] || FALLBACK_LOGO_URL}" alt="${p.name}" class="admin-thumb" onerror="this.src='${FALLBACK_LOGO_URL}'">
             <div>
               <strong>${p.name}</strong>
               <div style="font-size:0.78rem; color:var(--muted);">${p.category} — $${Number(p.price) || 0} (${imgs.length} صور)</div>
