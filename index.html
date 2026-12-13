@@ -269,13 +269,13 @@
   <div class="admin-shell">
     <div class="top-bar">
       <div class="brand-row">
-        <img src="noon.jpg" alt="NOON ZOE" onerror="this.style.display='none'">
+        <img src="https://ibrahim-harash.github.io/NOON-ZOE/noon.jpg" alt="NOON ZOE" onerror="this.style.display='none'">
         <div>
           <h1>لوحة تحكم الأدمن — NOON ZOE</h1>
           <span style="font-size:0.78rem; color:var(--muted);">إضافة وتعديل وحذف الألبسة</span>
         </div>
       </div>
-      <a href="index.html" class="btn btn-outline" id="goToStoreTopBtn">🛍️ الذهاب إلى المتجر</a>
+      <a href="https://ibrahim-harash.github.io/NOON-ZOE/?view=products&category=%D8%A7%D9%84%D9%83%D9%84" class="btn btn-outline" id="goToStoreTopBtn">🛍️ الذهاب إلى المتجر</a>
     </div>
 
     <!-- Login Card -->
@@ -398,8 +398,8 @@
     const db = getFirestore(app);
 
     const IMGBB_API_KEY = "cb296166f9fcb1013514d47a9ed39071";
-    // إذا كان الأدمن في نفس مستودع المتجر يبقى "./index.html"، وإذا كان بمستودع آخر ضع رابط المتجر الكامل هنا
-    const STORE_BASE_URL = "./index.html";
+    const FALLBACK_LOGO_URL = "https://ibrahim-harash.github.io/NOON-ZOE/noon.jpg";
+    const STORE_BASE_URL = "https://ibrahim-harash.github.io/NOON-ZOE/";
 
     function buildStoreRedirectUrl(category) {
       const sep = STORE_BASE_URL.includes("?") ? "&" : "?";
@@ -626,14 +626,14 @@
           }
         }
 
-        const primaryImage = finalImages[0] || "noon.jpg";
+        const primaryImage = finalImages[0] || FALLBACK_LOGO_URL;
 
         const payload = {
           name,
           category,
           price,
           image: primaryImage,
-          images: finalImages.length ? finalImages : ["noon.jpg"],
+          images: finalImages.length ? finalImages : [FALLBACK_LOGO_URL],
           colors,
           sizes,
           description
@@ -666,12 +666,12 @@
       }
 
       allProducts.forEach(p => {
-        const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : ["noon.jpg"]);
+        const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [FALLBACK_LOGO_URL]);
         const item = document.createElement("div");
         item.className = "admin-list-item";
         item.innerHTML = `
           <div class="admin-item-meta">
-            <img src="${imgs[0] || "noon.jpg"}" alt="${p.name}" class="admin-thumb" onerror="this.src='noon.jpg'">
+            <img src="${imgs[0] || FALLBACK_LOGO_URL}" alt="${p.name}" class="admin-thumb" onerror="this.src='${FALLBACK_LOGO_URL}'">
             <div>
               <strong>${p.name}</strong>
               <div style="font-size:0.78rem; color:var(--muted);">${p.category} — $${Number(p.price) || 0} (${imgs.length} صور)</div>
