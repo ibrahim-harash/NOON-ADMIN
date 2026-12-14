@@ -9,17 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #d4a338;
-      --gold-light: #f0c96b;
-      --gold-dark: #9e7319;
-      --bg: #0f0d0a;
-      --surface: #191510;
-      --surface-2: #241e16;
-      --text: #fbf6ec;
-      --muted: #b8ad99;
-      --border: rgba(212, 163, 56, 0.24);
+      --accent: #ffffff;
+      --accent-soft: #e5e5e5;
+      --accent-contrast: #0b0b0b;
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface-2: #202020;
+      --text: #ffffff;
+      --muted: #bdbdbd;
+      --border: rgba(255, 255, 255, 0.22);
       --danger: #e05252;
-      --shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      --shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -66,12 +66,12 @@
       height: 44px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--gold);
+      border: 1.5px solid var(--accent);
     }
 
     .brand-row h1 {
       font-size: 1.15rem;
-      color: var(--gold);
+      color: var(--text);
       font-weight: 800;
     }
 
@@ -175,7 +175,7 @@
     .img-slot-label {
       font-size: 0.78rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--text);
     }
 
     .slot-file-input {
@@ -200,9 +200,10 @@
       text-decoration: none;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #161108;
+    .btn-primary-bw {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: 1px solid var(--accent);
     }
 
     .btn-outline {
@@ -218,8 +219,8 @@
     }
 
     .edit-banner {
-      background: rgba(212, 163, 56, 0.14);
-      border: 1px solid var(--gold);
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 14px;
@@ -272,7 +273,7 @@
         <img src="https://ibrahim-harash.github.io/NOON-ZOE/noon.jpg" alt="NOON ZOE" onerror="this.style.display='none'">
         <div>
           <h1>لوحة تحكم الأدمن — NOON ZOE</h1>
-          <span style="font-size:0.78rem; color:var(--muted);">إضافة وتعديل وحذف الألبسة</span>
+          <span style="font-size:0.78rem; color:var(--muted);">إضافة وتعديل وحذف المنتجات والأقسام</span>
         </div>
       </div>
       <a href="https://ibrahim-harash.github.io/NOON-ZOE/?view=products&category=%D8%A7%D9%84%D9%83%D9%84" class="btn btn-outline" id="goToStoreTopBtn">🛍️ الذهاب إلى المتجر</a>
@@ -280,7 +281,7 @@
 
     <!-- Login Card -->
     <div class="card" id="adminLoginCard">
-      <h2 style="color:var(--gold); font-size:1.1rem; margin-bottom:14px;">تسجيل دخول الأدمن</h2>
+      <h2 style="color:var(--text); font-size:1.1rem; margin-bottom:14px;">تسجيل دخول الأدمن</h2>
       <div class="form-group">
         <label>البريد الإلكتروني</label>
         <input type="email" id="adminEmail" class="form-control" autocomplete="username" placeholder="noon@gmail.com" />
@@ -293,13 +294,13 @@
         </div>
       </div>
       <p id="adminAuthError" style="color:var(--danger); font-size:0.84rem; margin-bottom:10px;"></p>
-      <button type="button" class="btn btn-gold" style="width:100%;" id="adminLoginBtn">تسجيل الدخول</button>
+      <button type="button" class="btn btn-primary-bw" style="width:100%;" id="adminLoginBtn">تسجيل الدخول</button>
     </div>
 
     <!-- Dashboard Card -->
     <div class="card" id="adminDashboardCard" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <span style="font-size:0.9rem; color:var(--gold); font-weight:800;">إدارة الألبسة (حتى 3 صور لكل منتج)</span>
+        <span style="font-size:0.9rem; color:var(--text); font-weight:800;">إدارة المنتجات (حتى 3 صور لكل منتج)</span>
         <button type="button" class="btn btn-danger" id="adminLogoutBtn">تسجيل الخروج</button>
       </div>
 
@@ -310,16 +311,22 @@
 
       <form id="addProductForm">
         <div class="form-group">
-          <label>اسم القطعة *</label>
-          <input type="text" id="pName" class="form-control" required placeholder="مثال: معطف جوخ طويل" />
+          <label>اسم المنتج *</label>
+          <input type="text" id="pName" class="form-control" required placeholder="مثال: فستان سهرة أنيق" />
         </div>
 
         <div class="form-group">
-          <label>القسم *</label>
+          <label>القسم الرئيسي *</label>
           <select id="pCategory" class="form-control" required>
-            <option value="قسم رجالي">قسم رجالي</option>
             <option value="قسم نسواني">قسم نسواني</option>
+            <option value="قسم رجالي">قسم رجالي</option>
+            <option value="متنوعات">متنوعات</option>
           </select>
+        </div>
+
+        <div class="form-group" id="subCategoryGroup">
+          <label>القسم الفرعي</label>
+          <select id="pSubCategory" class="form-control"></select>
         </div>
 
         <div class="form-group">
@@ -355,7 +362,7 @@
 
         <div class="form-group">
           <label>الألوان المتوفرة (افصل بينها بفاصلة) *</label>
-          <input type="text" id="pColors" class="form-control" required placeholder="أسود، بيج، كحلي" />
+          <input type="text" id="pColors" class="form-control" required placeholder="أسود، أبيض، كحلي" />
         </div>
 
         <div class="form-group">
@@ -364,16 +371,16 @@
         </div>
 
         <div class="form-group">
-          <label>التفاصيل ونوع القماش *</label>
-          <textarea id="pDesc" class="form-control" rows="3" required placeholder="اكتب تفاصيل القماش والمقاس والمواصفات..."></textarea>
+          <label>التفاصيل والمواصفات *</label>
+          <textarea id="pDesc" class="form-control" rows="3" required placeholder="اكتب تفاصيل المنتج والمقاس والمواصفات..."></textarea>
         </div>
 
-        <button type="submit" id="publishProductBtn" class="btn btn-gold" style="width:100%;">نشر إلى المتجر</button>
+        <button type="submit" id="publishProductBtn" class="btn btn-primary-bw" style="width:100%;">نشر إلى المتجر</button>
       </form>
     </div>
 
     <div class="card" id="adminListCard" style="display:none;">
-      <h2 style="color:var(--gold); font-size:1.05rem; margin-bottom:12px;">المنتجات الحالية في المتجر</h2>
+      <h2 style="color:var(--text); font-size:1.05rem; margin-bottom:12px;">المنتجات الحالية في المتجر</h2>
       <div id="adminProductsList"></div>
     </div>
   </div>
@@ -401,9 +408,58 @@
     const FALLBACK_LOGO_URL = "https://ibrahim-harash.github.io/NOON-ZOE/noon.jpg";
     const STORE_BASE_URL = "https://ibrahim-harash.github.io/NOON-ZOE/";
 
-    function buildStoreRedirectUrl(category) {
+    const SUBCATEGORIES_BY_MAIN = {
+      "قسم نسواني": [
+        "Nails",
+        "Bags",
+        "Accessories",
+        "Dresses",
+        "Shoes",
+        "Heels",
+        "Caps",
+        "Makeup",
+        "Matching sets"
+      ],
+      "قسم رجالي": [
+        "ساعات",
+        "طواقي",
+        "جزادين"
+      ]
+    };
+
+    const pCategorySelect = document.getElementById("pCategory");
+    const pSubCategorySelect = document.getElementById("pSubCategory");
+    const subCategoryGroup = document.getElementById("subCategoryGroup");
+
+    function populateSubCategories(mainCat, preferredSub = "") {
+      const list = SUBCATEGORIES_BY_MAIN[mainCat] || [];
+      pSubCategorySelect.innerHTML = "";
+      if (!list.length) {
+        subCategoryGroup.style.display = "none";
+        return;
+      }
+      subCategoryGroup.style.display = "block";
+      list.forEach(sub => {
+        const opt = document.createElement("option");
+        opt.value = sub;
+        opt.textContent = sub;
+        if (preferredSub && preferredSub.toLowerCase() === sub.toLowerCase()) {
+          opt.selected = true;
+        }
+        pSubCategorySelect.appendChild(opt);
+      });
+    }
+
+    pCategorySelect.addEventListener("change", () => {
+      populateSubCategories(pCategorySelect.value);
+    });
+
+    populateSubCategories(pCategorySelect.value);
+
+    function buildStoreRedirectUrl(category, subCategory = "") {
       const sep = STORE_BASE_URL.includes("?") ? "&" : "?";
-      return `${STORE_BASE_URL}${sep}view=products&category=${encodeURIComponent(category || "الكل")}`;
+      const subPart = subCategory ? `&sub=${encodeURIComponent(subCategory)}` : "";
+      return `${STORE_BASE_URL}${sep}view=products&category=${encodeURIComponent(category || "الكل")}${subPart}`;
     }
 
     document.getElementById("goToStoreTopBtn").href = buildStoreRedirectUrl("الكل");
@@ -537,6 +593,7 @@
     function resetProductFormState() {
       editingProductId = null;
       addProductForm.reset();
+      populateSubCategories(pCategorySelect.value);
       resetAllSlots();
       editModeBanner.style.display = "none";
       editingProductName.textContent = "";
@@ -545,8 +602,10 @@
 
     function startEditingProduct(product) {
       editingProductId = product.id;
+      const mainCat = product.category || "قسم نسواني";
       document.getElementById("pName").value = product.name || "";
-      document.getElementById("pCategory").value = product.category || "قسم رجالي";
+      pCategorySelect.value = mainCat;
+      populateSubCategories(mainCat, product.subCategory || "");
       document.getElementById("pPrice").value = Number(product.price) || "";
       document.getElementById("pColors").value = Array.isArray(product.colors) ? product.colors.join("، ") : "";
       document.getElementById("pSizes").value = Array.isArray(product.sizes) ? product.sizes.join("، ") : "";
@@ -605,7 +664,9 @@
     addProductForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("pName").value.trim();
-      const category = document.getElementById("pCategory").value;
+      const category = pCategorySelect.value;
+      const hasSubs = Array.isArray(SUBCATEGORIES_BY_MAIN[category]) && SUBCATEGORIES_BY_MAIN[category].length > 0;
+      const subCategory = hasSubs ? pSubCategorySelect.value : "";
       const price = Number(document.getElementById("pPrice").value);
       const colors = document.getElementById("pColors").value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
       const sizes = document.getElementById("pSizes").value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
@@ -631,6 +692,7 @@
         const payload = {
           name,
           category,
+          subCategory,
           price,
           image: primaryImage,
           images: finalImages.length ? finalImages : [FALLBACK_LOGO_URL],
@@ -648,7 +710,7 @@
           });
         }
 
-        window.location.href = buildStoreRedirectUrl(category);
+        window.location.href = buildStoreRedirectUrl(category, subCategory);
       } catch (err) {
         console.error(err);
         alert("تعذر نشر المنتج:\n" + explainFirebaseError(err));
@@ -667,6 +729,7 @@
 
       allProducts.forEach(p => {
         const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [FALLBACK_LOGO_URL]);
+        const catText = p.subCategory ? `${p.category} — ${p.subCategory}` : (p.category || "");
         const item = document.createElement("div");
         item.className = "admin-list-item";
         item.innerHTML = `
@@ -674,7 +737,7 @@
             <img src="${imgs[0] || FALLBACK_LOGO_URL}" alt="${p.name}" class="admin-thumb" onerror="this.src='${FALLBACK_LOGO_URL}'">
             <div>
               <strong>${p.name}</strong>
-              <div style="font-size:0.78rem; color:var(--muted);">${p.category} — $${Number(p.price) || 0} (${imgs.length} صور)</div>
+              <div style="font-size:0.78rem; color:var(--muted);">${catText} — $${Number(p.price) || 0} (${imgs.length} صور)</div>
             </div>
           </div>
         `;
