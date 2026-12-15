@@ -106,6 +106,111 @@
       font-size: 0.9rem;
     }
 
+    /* قائمة فرعية أنيقة مع شريط تمرير واضح */
+    .custom-select-wrap {
+      position: relative;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .custom-select-trigger:hover,
+    .custom-select-wrap.open .custom-select-trigger {
+      border-color: var(--accent);
+    }
+
+    .custom-select-arrow {
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .custom-select-wrap.open .custom-select-arrow {
+      transform: rotate(180deg);
+      color: var(--text);
+    }
+
+    .custom-select-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      inset-inline: 0;
+      z-index: 40;
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.45) rgba(255, 255, 255, 0.08);
+    }
+
+    .custom-select-wrap.open .custom-select-menu {
+      display: block;
+    }
+
+    .custom-select-menu::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .custom-select-menu::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+    }
+
+    .custom-select-menu::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.42);
+      border-radius: 999px;
+    }
+
+    .custom-select-menu::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .custom-select-option {
+      width: 100%;
+      text-align: start;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease;
+    }
+
+    .custom-select-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .custom-select-option.selected {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 800;
+    }
+
     .secret-wrap {
       position: relative;
       display: flex;
@@ -325,8 +430,15 @@
         </div>
 
         <div class="form-group" id="subCategoryGroup">
-          <label>القسم الفرعي</label>
-          <select id="pSubCategory" class="form-control"></select>
+          <label>القسم الفرعي (اسحب للأسفل لاستعراض بقية الأقسام)</label>
+          <div class="custom-select-wrap" id="subCategoryCustomWrap">
+            <button type="button" class="custom-select-trigger" id="subCategoryTrigger" aria-expanded="false">
+              <span id="subCategorySelectedLabel">Nails</span>
+              <span class="custom-select-arrow">▼</span>
+            </button>
+            <div class="custom-select-menu" id="subCategoryMenu" role="listbox"></div>
+          </div>
+          <select id="pSubCategory" style="display:none;"></select>
         </div>
 
         <div class="form-group">
@@ -442,25 +554,76 @@
     const pCategorySelect = document.getElementById("pCategory");
     const pSubCategorySelect = document.getElementById("pSubCategory");
     const subCategoryGroup = document.getElementById("subCategoryGroup");
+    const subCategoryCustomWrap = document.getElementById("subCategoryCustomWrap");
+    const subCategoryTrigger = document.getElementById("subCategoryTrigger");
+    const subCategorySelectedLabel = document.getElementById("subCategorySelectedLabel");
+    const subCategoryMenu = document.getElementById("subCategoryMenu");
+
+    function setSubCategoryValue(val, closeAfter = true) {
+      pSubCategorySelect.value = val;
+      subCategorySelectedLabel.textContent = val || "";
+      subCategoryMenu.querySelectorAll(".custom-select-option").forEach(btn => {
+        const isSel = btn.dataset.value === val;
+        btn.classList.toggle("selected", isSel);
+      });
+      if (closeAfter) {
+        subCategoryCustomWrap.classList.remove("open");
+        subCategoryTrigger.setAttribute("aria-expanded", "false");
+      }
+    }
 
     function populateSubCategories(mainCat, preferredSub = "") {
       const list = SUBCATEGORIES_BY_MAIN[mainCat] || [];
       pSubCategorySelect.innerHTML = "";
+      subCategoryMenu.innerHTML = "";
+      subCategoryCustomWrap.classList.remove("open");
+      subCategoryTrigger.setAttribute("aria-expanded", "false");
+
       if (!list.length) {
         subCategoryGroup.style.display = "none";
         return;
       }
+
       subCategoryGroup.style.display = "block";
+      let chosenVal = list[0];
+
       list.forEach(sub => {
         const opt = document.createElement("option");
         opt.value = sub;
         opt.textContent = sub;
         if (preferredSub && preferredSub.toLowerCase() === sub.toLowerCase()) {
           opt.selected = true;
+          chosenVal = sub;
         }
         pSubCategorySelect.appendChild(opt);
+
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        itemBtn.className = "custom-select-option";
+        itemBtn.dataset.value = sub;
+        itemBtn.textContent = sub;
+        itemBtn.addEventListener("click", () => {
+          setSubCategoryValue(sub, true);
+        });
+        subCategoryMenu.appendChild(itemBtn);
       });
+
+      setSubCategoryValue(chosenVal, false);
     }
+
+    subCategoryTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !subCategoryCustomWrap.classList.contains("open");
+      subCategoryCustomWrap.classList.toggle("open", willOpen);
+      subCategoryTrigger.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!subCategoryCustomWrap.contains(e.target)) {
+        subCategoryCustomWrap.classList.remove("open");
+        subCategoryTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
 
     pCategorySelect.addEventListener("change", () => {
       populateSubCategories(pCategorySelect.value);
